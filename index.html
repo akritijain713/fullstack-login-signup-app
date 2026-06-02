@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="auth-container" id="authContainer">
+        <!-- Login Form -->
+        <div class="form-wrapper active" id="loginForm">
+            <div class="form-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account</p>
+            </div>
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="Enter your email" 
+                        required
+                    >
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        placeholder="Enter your password" 
+                        required
+                    >
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Don't have an account? <a href="#" onclick="toggleForm(event)">Sign Up</a></p>
+            </div>
+
+            <div class="divider">OR</div>
+
+            <div class="social-auth">
+                <button type="button" class="social-btn google" onclick="socialLogin('google')">
+                    <span>Google</span>
+                </button>
+                <button type="button" class="social-btn github" onclick="socialLogin('github')">
+                    <span>GitHub</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form-wrapper" id="signupForm">
+            <div class="form-header">
+                <h1>Create Account</h1>
+                <p>Join us today</p>
+            </div>
+            <form class="auth-form" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        placeholder="Enter your full name" 
+                        required
+                    >
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        placeholder="Enter your email" 
+                        required
+                    >
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="password-strength">
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            placeholder="Create a password" 
+                            required
+                            oninput="checkPasswordStrength(this.value)"
+                        >
+                        <div class="strength-meter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <small id="strengthText"></small>
+                    </div>
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupConfirm">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="signupConfirm" 
+                        placeholder="Confirm your password" 
+                        required
+                    >
+                    <span class="input-focus"></span>
+                </div>
+
+                <label class="terms-check">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="#" onclick="toggleForm(event)">Sign In</a></p>
+            </div>
+        </div>
+
+        <!-- Dashboard (After Login) -->
+        <div class="form-wrapper" id="dashboardForm">
+            <div class="dashboard-header">
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar"></div>
+                    <div class="user-info">
+                        <h2 id="userName">User Name</h2>
+                        <p id="userEmail">user@email.com</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h3>Welcome to Your Dashboard</h3>
+                    <p>You are successfully logged in!</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h4>Profile Status</h4>
+                        <p class="stat-value">Active</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Last Login</h4>
+                        <p class="stat-value" id="lastLogin">Just now</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Session Time</h4>
+                        <p class="stat-value" id="sessionTime">00:00:00</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button type="button" class="dashboard-btn" onclick="editProfile()">
+                        <span>✎</span> Edit Profile
+                    </button>
+                    <button type="button" class="dashboard-btn" onclick="changePassword()">
+                        <span>🔑</span> Change Password
+                    </button>
+                    <button type="button" class="dashboard-btn" onclick="viewSettings()">
+                        <span>⚙</span> Settings
+                    </button>
+                    <button type="button" class="dashboard-btn danger" onclick="handleSignout()">
+                        <span>✕</span> Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
